@@ -5,34 +5,44 @@ it is built this way. For usage see the [README](README.md).
 
 ## The path of a link
 
-1. `/panel/login` is requested. The Panel resolves the view `login` of the area
-   `login`. The plugin extends that area; Kirby merges the extension into the
-   core area with `array_replace_recursive` (`kirby/src/Cms/Loader.php`,
-   `areas()`), so only the view action is replaced.
-2. The action (`plugin/areas.php`) calls the original action from
-   `$kirby->core()->area('login')` and hands the result to
-   `LoginView::extend()` (`src/LoginView.php`). Loading the core area goes
-   without plugins (`kirby/src/Cms/Core.php`, `load()`), so there is no
-   recursion.
+1. `/panel/login` is requested. The Panel resolves a view of the area `login`.
+   The plugin extends that area; Kirby merges the extension into the core area
+   with `array_replace_recursive` (`kirby/src/Cms/Loader.php`, `areas()`), so
+   only one view action is replaced. Which one depends on the Kirby version
+   (`KirbyVersion`, `src/KirbyVersion.php`):
+
+   | Kirby | view replaced | how |
+   |---|---|---|
+   | 5 | `login` | the action calls the original from `$kirby->core()->area('login')` and hands the result to `LoginView::extend()` |
+   | 6 | `login.view` | the controller class is replaced by `LoginViewController` (`src/LoginViewController.php`), which extends the core controller and adds the props in `load()` |
+
+   In Kirby 6 the view `login` only redirects to the first login method
+   (`kirby/config/areas/login.php`); the form itself is the route `login.view`.
+   Loading the core area goes without plugins (`kirby/src/Cms/Core.php`,
+   `load()`), so there is no recursion.
 3. `LegalLinks::resolve()` (`src/LegalLinks.php`) picks the source: the first
    field of type `login-legal-links` in the site blueprint if one of its rows
    has a link, otherwise the option `links`. Each entry is resolved into
    label and absolute URL or dropped with a warning.
-4. `LoginView::extend()` adds `legalLinks`, `legalLinksNewTab` and
-   `legalLinksWarnings` (the latter only with `debug`) to the props of the
-   original view.
-5. In the Panel, the wrapped `k-login-view` (`index.js`) calls the inherited
-   render function and appends a `<nav>` to the slot children of its root
-   component `k-panel-outside`.
+4. `LoginView::props()` returns `legalLinks`, `legalLinksNewTab` and
+   `legalLinksWarnings` (the latter only with `debug`); both paths add them to
+   the props of the original view.
+5. In the Panel, the extended `k-login-view` (`index.js`) appends a `<nav>` to
+   its root element `k-panel-outside` once it is mounted. The DOM is built by
+   hand because the inherited render function differs between the two Panels:
+   Vue 2 passes `h`, Vue 3 the context of a compiled template.
 
 ## Files
 
 | File | Responsibility |
 |---|---|
 | `index.php` | Registration only |
-| `plugin/areas.php` | Replaces the login view action with one that calls the original |
-| `src/LoginView.php` | Adds the props to the view; passes anything unexpected through |
-| `plugin/fields.php` | Field type `login-legal-links` |
+| `plugin/areas.php` | Replaces the login view action, one way per Kirby version |
+| `src/LoginView.php` | Resolves the props; adds them to a Kirby 5 view and passes anything unexpected through |
+| `src/LoginViewController.php` | Kirby 6 only: the core login controller plus the props |
+| `src/KirbyVersion.php` | The one place that tells Kirby 5 from Kirby 6 |
+| `plugin/fields.php` | Field type `login-legal-links`: array definition on Kirby 5, class on Kirby 6 |
+| `src/LegalLinksField.php` | Kirby 6 only: `structure` with the presets as empty value |
 | `src/LegalLinks.php` | Source selection, resolution, validation, warnings |
 | `src/BlueprintFactory.php` | Field group `fields/login-legal-links` with presets and help |
 | `index.js` | Wrapper around `k-login-view`, field component |
@@ -47,15 +57,21 @@ it is built this way. For usage see the [README](README.md).
 - **No plugin areas before login.** Without a user, the Panel only loads the
   areas `login` and `logout` (`kirby/src/Panel/Panel.php`, `areas()`). Data
   for the login therefore has to come through the login area itself.
-- **`extends` becomes a constructor.** Kirby replaces a string in `extends` with
-  `components[name].extend(…)`, so the inherited render function lives at
-  `this.$options.extends.options.render`.
+- **Kirby 6 knows field types only as classes.** An array definition with
+  `extends` fails with `Cannot instantiate abstract class Kirby\Form\Field`;
+  the type is registered as a class that extends `StructureField`.
+- **Classes that exist on one Kirby version only are loaded lazily.**
+  `LegalLinksField` and `LoginViewController` extend classes of Kirby 6. They
+  are registered with `F::loadClasses()` and only referenced as `::class`
+  strings on Kirby 6, so Kirby 5 never autoloads them.
 - **Defaults do not apply to the site.** Kirby applies blueprint defaults only
   when a model is created (`kirby/src/Cms/ModelWithContent.php`); the site is
   never created. The Panel fills a missing content key through
-  `Field::emptyValue()` (`kirby/src/Form/Fields.php`, `reset()`), which asks
-  `methods.emptyValue` first (`kirby/src/Form/Field.php`). The field type
-  returns its default rows there.
+  `Field::emptyValue()` (`kirby/src/Form/Fields.php`, `reset()`). On Kirby 5 it
+  asks `methods.emptyValue` first (`kirby/src/Form/Field.php`); on Kirby 6
+  `reset()` sets the value to `ValueField::emptyValue()`
+  (`kirby/src/Form/Field/ValueField.php`), which the field class overrides. In
+  both cases the field type returns its default rows there.
 - **Unknown field types turn into `info`.** A blueprint field with an
   unregistered type is replaced by an info field. The field type has to be
   registered for `LegalLinks` to find the field by its type.
@@ -119,14 +135,16 @@ composer install && composer test  # standalone repository
 ```
 
 CI runs the suite on every supported PHP version with the newest
-dependencies, and once more on PHP 8.2 with the oldest ones composer.json
-allows. That run checks that Kirby 5.2.0 is really installed – the minimum
+dependencies – Kirby 6 from PHP 8.3 on, Kirby 5 on PHP 8.2 – once more on
+PHP 8.4 pinned to Kirby 5, and once on PHP 8.2 with the oldest dependencies
+composer.json allows. That run checks that Kirby 5.2.0 is really installed – the minimum
 the README promises, set by `Field::emptyValue()` (`@since 5.2.0`). To repeat
 it locally, copy the plugin to a separate directory and run
 `composer update --prefer-lowest --prefer-stable && composer test` there.
 
-`AreaTest::testCoreLoginActionStillHasTheExpectedShape` is the early warning
-for Kirby updates: if it fails, read `kirby/config/areas/login.php` first.
+`AreaTest::testCoreLoginViewStillHasTheExpectedShape` and
+`AreaTest::testAreaReplacesTheRouteKirbyActuallyServes` are the early warning
+for Kirby updates: if one fails, read `kirby/config/areas/login.php` first.
 
 `AreaTest::testBrokenResolutionLeavesTheViewUntouched` makes the resolution
 fail with malformed YAML in the site field and `yaml.handler => symfony`. A

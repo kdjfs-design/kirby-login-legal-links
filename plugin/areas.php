@@ -1,6 +1,8 @@
 <?php
 
+use Kdjfs\LoginLegalLinks\KirbyVersion;
 use Kdjfs\LoginLegalLinks\LoginView;
+use Kdjfs\LoginLegalLinks\LoginViewController;
 
 /**
  * Extends the core login area. Kirby merges this into the core area with
@@ -14,6 +16,24 @@ use Kdjfs\LoginLegalLinks\LoginView;
  * (Panel/Panel.php, areas()); an own area would not exist there, an extension
  * of `login` does.
  */
+if (KirbyVersion::isSixOrNewer() === true) {
+    /**
+     * Kirby 6: the `login` view only redirects to the first login method. The
+     * form itself is the route `login.view`, whose action is a controller
+     * class; replacing it with the plugin's subclass keeps the rest of the
+     * core view as it is.
+     */
+    return [
+        'login' => fn () => [
+            'views' => [
+                'login.view' => [
+                    'action' => LoginViewController::class,
+                ],
+            ],
+        ],
+    ];
+}
+
 return [
     'login' => fn ($kirby) => [
         'views' => [

@@ -3,6 +3,7 @@
 namespace Tests;
 
 use Kdjfs\LoginLegalLinks\BlueprintFactory;
+use Kdjfs\LoginLegalLinks\KirbyVersion;
 use Kdjfs\LoginLegalLinks\LegalLinks;
 use Kirby\Cms\App;
 use Kirby\Form\Field;
@@ -21,6 +22,13 @@ class BlueprintTest extends PluginTestCase
         $attributes = BlueprintFactory::fieldGroup($kirby);
         $type       = $attributes['type'];
         unset($attributes['type']);
+
+        // Kirby 6 resolves the type to a field class, Kirby 5 takes it as an argument
+        if (KirbyVersion::isSixOrNewer() === true) {
+            $class = Field::resolve($type);
+
+            return new $class(...$attributes, model: $kirby->site());
+        }
 
         return new Field($type, $attributes + ['model' => $kirby->site()]);
     }

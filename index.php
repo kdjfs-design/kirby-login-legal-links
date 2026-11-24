@@ -13,6 +13,9 @@ F::loadClasses([
     'kdjfs\\loginlegallinks\\legallinks' => __DIR__ . '/src/LegalLinks.php',
     'kdjfs\\loginlegallinks\\blueprintfactory' => __DIR__ . '/src/BlueprintFactory.php',
     'kdjfs\\loginlegallinks\\loginview' => __DIR__ . '/src/LoginView.php',
+    'kdjfs\\loginlegallinks\\kirbyversion' => __DIR__ . '/src/KirbyVersion.php',
+    'kdjfs\\loginlegallinks\\legallinksfield' => __DIR__ . '/src/LegalLinksField.php',
+    'kdjfs\\loginlegallinks\\loginviewcontroller' => __DIR__ . '/src/LoginViewController.php',
 ]);
 
 /**
