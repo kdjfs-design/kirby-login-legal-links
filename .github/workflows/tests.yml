@@ -12,17 +12,21 @@ permissions:
 
 jobs:
   tests:
-    name: PHP ${{ matrix.php }}${{ matrix.dependencies == 'lowest' && ' (lowest dependencies)' || '' }}
+    name: PHP ${{ matrix.php }}, ${{ matrix.dependencies }} dependencies
     runs-on: ubuntu-latest
 
     strategy:
       # Every version reports for itself; a failure on one must not hide the rest
       fail-fast: false
       matrix:
-        # The range composer.json declares
+        # The range composer.json declares. With the newest dependencies Kirby 6
+        # is installed wherever PHP allows it (8.3 and up), Kirby 5 on PHP 8.2.
         php: ['8.2', '8.3', '8.4', '8.5']
         dependencies: ['highest']
         include:
+          # Kirby 5 on a PHP version that would otherwise get Kirby 6
+          - php: '8.4'
+            dependencies: 'kirby5'
           # The oldest versions composer.json allows, above all Kirby 5.2 –
           # the minimum the README promises
           - php: '8.2'
@@ -49,6 +53,12 @@ jobs:
       - name: Install dependencies
         if: matrix.dependencies == 'highest'
         run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Install Kirby 5 with the newest other dependencies
+        if: matrix.dependencies == 'kirby5'
+        run: |
+          composer require --dev "getkirby/cms:^5.2" --with-all-dependencies \
+            --no-interaction --no-progress --prefer-dist
 
       # Composer refuses versions with security advisories by default (since
       # 2.9), and old Kirby releases have some. Without switching that off, the

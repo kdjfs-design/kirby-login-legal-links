@@ -23,8 +23,8 @@ schreibt sie nicht.
 
 ## Voraussetzungen
 
-- Kirby 5 (ab 5.2)
-- PHP 8.2 bis 8.5
+- Kirby 5 (ab 5.2) oder Kirby 6
+- PHP 8.2 bis 8.5 (Kirby 6 selbst braucht PHP 8.3)
 
 ## Installation
 

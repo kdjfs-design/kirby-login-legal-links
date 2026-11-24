@@ -22,8 +22,8 @@ write them.
 
 ## Requirements
 
-- Kirby 5 (5.2 or later)
-- PHP 8.2 to 8.5
+- Kirby 5 (5.2 or later) or Kirby 6
+- PHP 8.2 to 8.5 (Kirby 6 itself needs PHP 8.3)
 
 ## Installation
 

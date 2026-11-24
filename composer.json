@@ -35,7 +35,7 @@
         "getkirby/composer-installer": "^1.2"
     },
     "require-dev": {
-        "getkirby/cms": "^5.2",
+        "getkirby/cms": "^5.2 || ^6.0",
         "phpunit/phpunit": "^11.0"
     },
     "autoload": {
