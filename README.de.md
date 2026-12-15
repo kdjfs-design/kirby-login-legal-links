@@ -131,8 +131,8 @@ der Standardsprache. Die Texte im Panel liegen auf Englisch und Deutsch bei.
 Wenn dir das Plugin Arbeit erspart, kannst du mir gern eine Avocado ausgeben
 oder direkt etwas per PayPal beisteuern.
 
-[<img src="docs/images/buymeacoffee-avocado-de.svg" alt="Gib mir eine Avocado" height="40">](https://buymeacoffee.com/janstieler)
-[<img src="docs/images/paypal-donate-de.gif" alt="Spenden mit PayPal">](https://paypal.me/kdjfs)
+[<img src="docs/images/buymeacoffee-avocado-de.svg" alt="Gib mir eine Avocado" height="41">](https://buymeacoffee.com/janstieler)
+[<img src="docs/images/paypal-donate.png" alt="Per PayPal spenden" height="41">](https://paypal.me/kdjfs)
 
 ## Aufbau
 

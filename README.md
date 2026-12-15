@@ -122,8 +122,8 @@ English and German texts for the Panel.
 If this plugin saves you time, you can buy me an avocado or send something via
 PayPal.
 
-[<img src="docs/images/buymeacoffee-avocado-en.svg" alt="Buy me an avocado" height="40">](https://buymeacoffee.com/janstieler)
-[<img src="docs/images/paypal-donate-en.gif" alt="Donate with PayPal">](https://paypal.me/kdjfs)
+[<img src="docs/images/buymeacoffee-avocado-en.svg" alt="Buy me an avocado" height="41">](https://buymeacoffee.com/janstieler)
+[<img src="docs/images/paypal-donate.png" alt="Donate via PayPal" height="41">](https://paypal.me/kdjfs)
 
 ## Internals
 
