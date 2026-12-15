@@ -48,6 +48,7 @@ it is built this way. For usage see the [README](README.md).
 | `index.js` | Wrapper around `k-login-view`, field component |
 | `index.css` | Link list |
 | `translations/` | Panel texts and warnings |
+| `docs/images/` | README images: header, Buy Me a Coffee and PayPal buttons. Not in the dist archive (`.gitattributes`), so the installed README shows them only on GitHub and Packagist |
 
 ## Constraints the Panel imposes
 

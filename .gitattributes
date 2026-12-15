@@ -3,6 +3,7 @@
 # The READMEs stay in: they are the documentation of the installed plugin.
 /ARCHITECTURE.md export-ignore
 /.github         export-ignore
+/docs            export-ignore
 /tests           export-ignore
 /phpunit.xml     export-ignore
 /.gitattributes  export-ignore

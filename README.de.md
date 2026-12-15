@@ -1,5 +1,7 @@
 # Login Legal Links
 
+![Login Legal Links: Impressum und Datenschutz unter dem Anmeldeformular des Kirby-Panels](docs/images/header.png)
+
 [![English version](https://img.shields.io/badge/Lang-EN-D2AA26?style=for-the-badge&labelColor=555555)](https://github.com/kdjfs-design/kirby-login-legal-links/blob/main/README.md)
 
 [![Aktuelle Version](https://img.shields.io/packagist/v/kdjfs/login-legal-links?style=for-the-badge&labelColor=555555)](https://packagist.org/packages/kdjfs/login-legal-links)
@@ -126,9 +128,11 @@ der Standardsprache. Die Texte im Panel liegen auf Englisch und Deutsch bei.
 
 ## Die Arbeit unterstützen
 
-Wenn dir das Plugin Arbeit erspart, kannst du mir gern
-[einen Kaffee ausgeben](https://buymeacoffee.com/janstieler) oder direkt etwas
-per [PayPal](https://paypal.me/kdjfs) beisteuern.
+Wenn dir das Plugin Arbeit erspart, kannst du mir gern eine Avocado ausgeben
+oder direkt etwas per PayPal beisteuern.
+
+[<img src="docs/images/buymeacoffee-avocado-de.svg" alt="Gib mir eine Avocado" height="40">](https://buymeacoffee.com/janstieler)
+[<img src="docs/images/paypal-donate-de.gif" alt="Spenden mit PayPal">](https://paypal.me/kdjfs)
 
 ## Aufbau
 

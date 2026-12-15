@@ -1,5 +1,7 @@
 # Login Legal Links
 
+![Login Legal Links: imprint and privacy links below the Kirby Panel login form](docs/images/header.png)
+
 [![Deutsche Fassung](https://img.shields.io/badge/Lang-DE-D2AA26?style=for-the-badge&labelColor=555555)](https://github.com/kdjfs-design/kirby-login-legal-links/blob/main/README.de.md)
 
 [![Latest version](https://img.shields.io/packagist/v/kdjfs/login-legal-links?style=for-the-badge&labelColor=555555)](https://packagist.org/packages/kdjfs/login-legal-links)
@@ -117,9 +119,11 @@ English and German texts for the Panel.
 
 ## Support the work
 
-If this plugin saves you time, you can
-[buy me a coffee](https://buymeacoffee.com/janstieler) or send something via
-[PayPal](https://paypal.me/kdjfs).
+If this plugin saves you time, you can buy me an avocado or send something via
+PayPal.
+
+[<img src="docs/images/buymeacoffee-avocado-en.svg" alt="Buy me an avocado" height="40">](https://buymeacoffee.com/janstieler)
+[<img src="docs/images/paypal-donate-en.gif" alt="Donate with PayPal">](https://paypal.me/kdjfs)
 
 ## Internals
 
