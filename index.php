@@ -43,4 +43,4 @@ Kirby::plugin('kdjfs/login-legal-links', [
         'en' => require __DIR__ . '/translations/en.php',
         'de' => require __DIR__ . '/translations/de.php',
     ],
-], version: '1.1.1');
+], version: '1.1.2');
