@@ -1,6 +1,6 @@
 # Login Legal Links
 
-![Login Legal Links: Impressum und Datenschutz unter dem Anmeldeformular des Kirby-Panels](docs/images/header.png)
+![Login Legal Links: Impressum und Datenschutz unter dem Anmeldeformular des Kirby-Panels](docs/images/header.de.png)
 
 [![English version](https://img.shields.io/badge/Lang-EN-D2AA26?style=for-the-badge&labelColor=555555)](https://github.com/kdjfs-design/kirby-login-legal-links/blob/main/README.md)
 
